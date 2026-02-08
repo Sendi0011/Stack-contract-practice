@@ -1,0 +1,95 @@
+---
+id: 0
+name: Mainnet deployment
+network: mainnet
+stacks-node: "https://api.hiro.so"
+bitcoin-node: "http://blockstack:blockstacksystem@bitcoin.blockstack.com:8332"
+plan:
+  batches:
+    - id: 0
+      transactions:
+        - contract-publish:
+            contract-name: identity
+            expected-sender: SPCHTPYB58PW0W8N44PPES2KFGHCZXFWZVTEKB04
+            cost: 24900
+            path: contracts/identity.clar
+            anchor-block-only: true
+            clarity-version: 2
+        - contract-publish:
+            contract-name: insurance
+            expected-sender: SPCHTPYB58PW0W8N44PPES2KFGHCZXFWZVTEKB04
+            cost: 35310
+            path: contracts/insurance.clar
+            anchor-block-only: true
+            clarity-version: 2
+        - contract-publish:
+            contract-name: invoice
+            expected-sender: SPCHTPYB58PW0W8N44PPES2KFGHCZXFWZVTEKB04
+            cost: 21900
+            path: contracts/invoice.clar
+            anchor-block-only: true
+            clarity-version: 2
+        - contract-publish:
+            contract-name: nft-rental
+            expected-sender: SPCHTPYB58PW0W8N44PPES2KFGHCZXFWZVTEKB04
+            cost: 28730
+            path: contracts/nft-rental.clar
+            anchor-block-only: true
+            clarity-version: 2
+        - contract-publish:
+            contract-name: prediction-market
+            expected-sender: SPCHTPYB58PW0W8N44PPES2KFGHCZXFWZVTEKB04
+            cost: 45250
+            path: contracts/prediction-market.clar
+            anchor-block-only: true
+            clarity-version: 2
+        - contract-publish:
+            contract-name: publishing
+            expected-sender: SPCHTPYB58PW0W8N44PPES2KFGHCZXFWZVTEKB04
+            cost: 30560
+            path: contracts/publishing.clar
+            anchor-block-only: true
+            clarity-version: 2
+        - contract-publish:
+            contract-name: referral
+            expected-sender: SPCHTPYB58PW0W8N44PPES2KFGHCZXFWZVTEKB04
+            cost: 27420
+            path: contracts/referral.clar
+            anchor-block-only: true
+            clarity-version: 2
+        - contract-publish:
+            contract-name: reputation
+            expected-sender: SPCHTPYB58PW0W8N44PPES2KFGHCZXFWZVTEKB04
+            cost: 46300
+            path: contracts/reputation.clar
+            anchor-block-only: true
+            clarity-version: 2
+        - contract-publish:
+            contract-name: royalty-splitter
+            expected-sender: SPCHTPYB58PW0W8N44PPES2KFGHCZXFWZVTEKB04
+            cost: 23410
+            path: contracts/royalty-splitter.clar
+            anchor-block-only: true
+            clarity-version: 2
+        - contract-publish:
+            contract-name: subscription
+            expected-sender: SPCHTPYB58PW0W8N44PPES2KFGHCZXFWZVTEKB04
+            cost: 33350
+            path: contracts/subscription.clar
+            anchor-block-only: true
+            clarity-version: 2
+        - contract-publish:
+            contract-name: tipping
+            expected-sender: SPCHTPYB58PW0W8N44PPES2KFGHCZXFWZVTEKB04
+            cost: 28870
+            path: contracts/tipping.clar
+            anchor-block-only: true
+            clarity-version: 2
+        - contract-publish:
+            contract-name: vesting
+            expected-sender: SPCHTPYB58PW0W8N44PPES2KFGHCZXFWZVTEKB04
+            cost: 48510
+            path: contracts/vesting.clar
+            anchor-block-only: true
+            clarity-version: 2
+      epoch: "3.3"

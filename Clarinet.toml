@@ -5,55 +5,8 @@ authors = []
 telemetry = true
 cache_dir = './.cache'
 requirements = []
-[contracts.achievements]
-path = 'contracts/achievements.clar'
-clarity_version = 2
-epoch = 'latest'
 
-[contracts.auction]
-path = 'contracts/auction.clar'
-clarity_version = 2
-epoch = 'latest'
 
-[contracts.bounty]
-path = 'contracts/bounty.clar'
-clarity_version = 2
-epoch = 'latest'
-
-[contracts.community-points]
-path = 'contracts/community-points.clar'
-clarity_version = 2
-epoch = 'latest'
-
-[contracts.crowdfunding]
-path = 'contracts/crowdfunding.clar'
-clarity_version = 2
-epoch = 'latest'
-
-[contracts.dao-voting]
-path = 'contracts/dao-voting.clar'
-clarity_version = 2
-epoch = 'latest'
-
-[contracts.dex-amm]
-path = 'contracts/dex-amm.clar'
-clarity_version = 2
-epoch = 'latest'
-
-[contracts.dex-orderbook]
-path = 'contracts/dex-orderbook.clar'
-clarity_version = 2
-epoch = 'latest'
-
-[contracts.dispute-resolution]
-path = 'contracts/dispute-resolution.clar'
-clarity_version = 2
-epoch = 'latest'
-
-[contracts.escrow]
-path = 'contracts/escrow.clar'
-clarity_version = 2
-epoch = 'latest'
 
 [contracts.identity]
 path = 'contracts/identity.clar'
@@ -70,25 +23,6 @@ path = 'contracts/invoice.clar'
 clarity_version = 2
 epoch = 'latest'
 
-[contracts.lottery]
-path = 'contracts/lottery.clar'
-clarity_version = 2
-epoch = 'latest'
-
-[contracts.marketplace]
-path = 'contracts/marketplace.clar'
-clarity_version = 2
-epoch = 'latest'
-
-[contracts.multisig-wallet]
-path = 'contracts/multisig-wallet.clar'
-clarity_version = 2
-epoch = 'latest'
-
-[contracts.nft-collection]
-path = 'contracts/nft-collection.clar'
-clarity_version = 2
-epoch = 'latest'
 
 [contracts.nft-rental]
 path = 'contracts/nft-rental.clar'
@@ -102,11 +36,6 @@ epoch = 'latest'
 
 [contracts.publishing]
 path = 'contracts/publishing.clar'
-clarity_version = 2
-epoch = 'latest'
-
-[contracts.quadratic-voting]
-path = 'contracts/quadratic-voting.clar'
 clarity_version = 2
 epoch = 'latest'
 
@@ -125,23 +54,8 @@ path = 'contracts/royalty-splitter.clar'
 clarity_version = 2
 epoch = 'latest'
 
-[contracts.simple-token]
-path = 'contracts/simple-token.clar'
-clarity_version = 2
-epoch = 'latest'
-
-[contracts.staking]
-path = 'contracts/staking.clar'
-clarity_version = 2
-epoch = 'latest'
-
 [contracts.subscription]
 path = 'contracts/subscription.clar'
-clarity_version = 2
-epoch = 'latest'
-
-[contracts.time-vault]
-path = 'contracts/time-vault.clar'
 clarity_version = 2
 epoch = 'latest'
 

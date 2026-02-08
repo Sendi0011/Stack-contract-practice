@@ -39,6 +39,7 @@
     (description (string-utf8 500)))
     (let ((dispute-id (var-get dispute-nonce)))
         (try! (stx-transfer? stake-amount tx-sender (as-contract tx-sender)))
+
         (map-set disputes dispute-id {
             plaintiff: tx-sender,
             defendant: defendant,
@@ -51,16 +52,14 @@
             winner: none,
             resolution-block: none
         })
+
         (var-set dispute-nonce (+ dispute-id u1))
         (ok dispute-id)
     )
 )
 
 (define-public (join-dispute (dispute-id uint))
-    (let
-        (
-            (dispute (unwrap! (map-get? disputes dispute-id) err-not-party))
-        )
+    (let ((dispute (unwrap! (map-get? disputes dispute-id) err-not-party)))
         (asserts! (is-eq tx-sender (get defendant dispute)) err-not-party)
         (asserts! (not (get resolved dispute)) err-already-resolved)
         (try! (stx-transfer? (get stake-amount dispute) tx-sender (as-contract tx-sender)))
@@ -69,58 +68,60 @@
 )
 
 (define-public (submit-evidence (dispute-id uint) (evidence (string-utf8 500)))
-    (let
-        (
-            (dispute (unwrap! (map-get? disputes dispute-id) err-not-party))
-        )
+    (let ((dispute (unwrap! (map-get? disputes dispute-id) err-not-party)))
         (asserts! (not (get resolved dispute)) err-already-resolved)
-        
+
+        (asserts!
+            (or
+                (is-eq tx-sender (get plaintiff dispute))
+                (is-eq tx-sender (get defendant dispute))
+            )
+            err-not-party
+        )
+
         (if (is-eq tx-sender (get plaintiff dispute))
             (map-set disputes dispute-id (merge dispute {
                 plaintiff-evidence: (some evidence)
             }))
-            (if (is-eq tx-sender (get defendant dispute))
-                (map-set disputes dispute-id (merge dispute {
-                    defendant-evidence: (some evidence)
-                }))
-                (err err-not-party)
-            )
+            (map-set disputes dispute-id (merge dispute {
+                defendant-evidence: (some evidence)
+            }))
         )
+
         (ok true)
     )
 )
 
 (define-public (accept-arbitration (dispute-id uint))
-    (let
-        (
-            (dispute (unwrap! (map-get? disputes dispute-id) err-not-party))
-        )
+    (let ((dispute (unwrap! (map-get? disputes dispute-id) err-not-party)))
         (asserts! (default-to false (map-get? arbitrators tx-sender)) err-not-arbitrator)
         (asserts! (is-none (get arbitrator dispute)) err-already-resolved)
+
         (map-set disputes dispute-id (merge dispute {
             arbitrator: (some tx-sender)
         }))
+
         (ok true)
     )
 )
 
 (define-public (resolve-dispute (dispute-id uint) (winner principal))
-    (let
-        (
-            (dispute (unwrap! (map-get? disputes dispute-id) err-not-party))
-            (total-stake (* (get stake-amount dispute) u2))
-        )
+    (let (
+        (dispute (unwrap! (map-get? disputes dispute-id) err-not-party))
+        (total-stake (* (get stake-amount dispute) u2))
+    )
         (asserts! (is-eq (some tx-sender) (get arbitrator dispute)) err-not-arbitrator)
         (asserts! (not (get resolved dispute)) err-already-resolved)
-        
+
         (try! (as-contract (stx-transfer? total-stake tx-sender winner)))
         (try! (as-contract (stx-transfer? (var-get arbitration-fee) tx-sender tx-sender)))
-        
+
         (map-set disputes dispute-id (merge dispute {
             resolved: true,
             winner: (some winner),
             resolution-block: (some block-height)
         }))
+
         (ok true)
     )
 )

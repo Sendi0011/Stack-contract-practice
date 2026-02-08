@@ -4,7 +4,7 @@
 (define-constant err-self-referral (err u100))
 (define-constant err-already-referred (err u101))
 
-(define-data-var referral-reward uint u1000000) ;; 1 STX per referral
+(define-data-var referral-reward uint u1000000)
 
 (define-map referrals
     principal
@@ -21,7 +21,7 @@
 (define-public (register-with-referral (referrer-code (optional (string-ascii 20))))
     (begin
         (asserts! (is-none (map-get? referrals tx-sender)) err-already-referred)
-        
+
         (match referrer-code
             code
             (match (map-get? referral-codes code)
@@ -34,8 +34,8 @@
                         total-earned: u0,
                         registration-block: block-height
                     })
-                    (reward-referrer referrer)
-                    (ok referrer)
+                    (try! (reward-referrer referrer))
+                    (ok (some referrer))
                 )
                 (ok none)
             )
@@ -61,17 +61,19 @@
 )
 
 (define-private (reward-referrer (referrer principal))
-    (let
-        (
-            (referrer-data (unwrap-panic (map-get? referrals referrer)))
-        )
-        (try! (as-contract (stx-transfer? (var-get referral-reward) tx-sender referrer)))
+    (let (
+        (referrer-data (unwrap-panic (map-get? referrals referrer)))
+    )
+        (try! (as-contract
+            (stx-transfer? (var-get referral-reward) tx-sender referrer)))
+
         (map-set referrals referrer {
             referrer: (get referrer referrer-data),
             referral-count: (+ (get referral-count referrer-data) u1),
             total-earned: (+ (get total-earned referrer-data) (var-get referral-reward)),
             registration-block: (get registration-block referrer-data)
         })
+
         (ok true)
     )
 )
